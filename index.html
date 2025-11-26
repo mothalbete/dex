@@ -1,13 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokédex</title>
-    <link rel="stylesheet" href="css/dex.css">
+  <meta charset="UTF-8" />
+  <title>Buscador de Pokémon</title>
+  <link rel="stylesheet" href="dex.css">
 </head>
 <body>
-    <h1>PokéDex</h1>
-    <script src="js/dex.js"></script>
+  <h1>Buscador de Pokémon</h1>
+
+  <div class="search-bar">
+    <input id="search-input" type="text" placeholder="Introduce el nombre (ej. pikachu)" />
+    <button id="search-btn">Buscar</button>
+  </div>
+
+  <div id="error" class="error" style="display:none;"></div>
+
+  <div id="result" class="result" style="display:none;">
+    <div class="top">
+      <div class="image-panel">
+        <img id="sprite-img" alt="Sprite del Pokémon" />
+        <div class="controls">
+          <label for="gen-select">Sprites:</label>
+          <select id="gen-select"></select>
+          <label>
+            <input type="checkbox" id="shiny-toggle" />
+            Variocolor
+          </label>
+        </div>
+      </div>
+
+      <div class="data">
+        <h2 id="poke-name"></h2>
+        <p><strong>Tipos:</strong> <span id="types"></span></p>
+        <p><strong>Región de primera aparición:</strong> <span id="region"></span></p>
+        <p><strong>Altura:</strong> <span id="height"></span></p>
+        <p><strong>Peso:</strong> <span id="weight"></span></p>
+        <p><strong>Habilidades:</strong> <span id="abilities"></span></p>
+
+        <details>
+          <summary><strong>Estadísticas base</strong></summary>
+          <div id="stats"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="dex.js"></script>
 </body>
 </html>
