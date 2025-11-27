@@ -84,13 +84,15 @@ h1 {
 }
 
 .image-panel {
-  min-width: 280px;
+  min-width: 260px;
   text-align: center;
+  flex: 1;
 }
 
 .image-panel img {
-  width: 260px;
-  height: 260px;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
   object-fit: contain;
   background: #f9f9f9;
   border: 2px solid #eee;
@@ -120,6 +122,11 @@ h1 {
   padding: 6px 10px;
   border-radius: 6px;
   border: 1px solid #ccc;
+}
+
+.data {
+  flex: 2;
+  min-width: 260px;
 }
 
 .data h2 {
@@ -175,6 +182,73 @@ h1 {
   color: #fff;
   font-weight: bold;
   font-size: 13px;
-  text-shadow: 0 0 2px #000; /* mejora legibilidad sobre morado */
+  text-shadow: 0 0 2px #000;
 }
 
+/* 📱 Responsive Design */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .top {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .image-panel img {
+    max-width: 220px;
+  }
+
+  .data {
+    width: 100%;
+    text-align: center;
+  }
+
+  .stat-label {
+    flex: 0 0 90px;
+    font-size: 13px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.6em;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .image-panel img {
+    max-width: 180px;
+  }
+
+  .data h2 {
+    font-size: 1.4em;
+  }
+
+  .stat-label {
+    flex: 0 0 70px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .stat-bar {
+    height: 16px;
+  }
+
+  .stat-fill {
+    font-size: 11px;
+  }
+}
